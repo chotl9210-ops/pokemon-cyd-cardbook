@@ -1,5 +1,7 @@
 # Pokemon CYD 卡簿
 
+方便寶可夢玩家收藏卡牌的圖鑑：在小小的桌面顯示器上，隨時查看擁有哪些卡、還缺哪些卡。
+
 獨立的 ESP32 CYD（Cheap Yellow Display）韌體，用來記錄寶可夢卡牌收藏。只顯示編號，沒有中文名稱，沒有拍照功能。
 
 [English](README.md) | 繁體中文 | [日本語](README.ja.md) | [한국어](README.ko.md) | [ภาษาไทย](README.th.md)

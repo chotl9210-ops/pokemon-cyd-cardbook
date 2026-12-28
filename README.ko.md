@@ -1,5 +1,7 @@
 # Pokemon CYD 카드북
 
+포켓몬 플레이어를 위한 편리한 카드 컬렉션 도감: 작은 탁상 디스플레이에서 보유한 카드와 부족한 카드를 바로 확인할 수 있습니다.
+
 포켓몬 카드 컬렉션을 기록하기 위한 ESP32 CYD(Cheap Yellow Display) 전용 펌웨어입니다. 번호만 표시하며 사진 기능은 없습니다.
 
 [English](README.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | 한국어 | [ภาษาไทย](README.th.md)

@@ -6,6 +6,8 @@ English | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | [한국�
 ![Missing](docs/screen-miss.png)
 ![Forms](docs/screen-form.png)
 
+A handy card-collection Pokedex for Pokemon players: check which cards you own and which you are still missing, right on a small desk display.
+
 Standalone ESP32 CYD (Cheap Yellow Display) firmware for recording a Pokemon card collection. Number only, no Chinese names, no photo functions.
 
 ## Features
