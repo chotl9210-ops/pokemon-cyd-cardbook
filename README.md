@@ -20,20 +20,28 @@ Standalone ESP32 CYD (Cheap Yellow Display) firmware for recording a Pokemon car
 - Collection saved on SD card as `/poke/collection.bin`
 
 ## Hardware
-- ESP32 CYD, ST7789 240x320, XPT2046 touch, SD card
+- ESP32 CYD 2.8 inch (ESP32-2432S028R), ST7789 240x320, XPT2046 touch, SD card
 - `platformio.ini` contains the display pin setup (HSPI, MOSI13 MISO12 SCLK14 CS15 DC2 BL21)
 - SD pins: CS5 CLK18 MISO19 MOSI23; touch pins: CS33 CLK25 MISO39 MOSI32 (see defines at top of `src/main.cpp`)
 
-## Build
-Open this folder in PlatformIO and Upload. Serial monitor 115200.
+## Download and flash (step by step)
+1. Click the green **Code** button on GitHub, then **Download ZIP**, and unzip it.
+2. Install [VS Code](https://code.visualstudio.com/) and the **PlatformIO IDE** extension.
+3. In PlatformIO, choose **Open Project** and select the unzipped folder (the one containing `platformio.ini`).
+4. Connect the CYD 2.8 inch board to your computer with a USB cable.
+5. Click the PlatformIO **Upload** button (right-arrow icon) and wait until it says SUCCESS.
+6. Make the SD card (next section), insert it into the CYD, and power it on.
+
+Serial monitor baud rate: 115200.
 
 ## SD card sprites (not included)
 Sprites are not included in this repository. Pokemon sprites are copyrighted by Nintendo / Creatures Inc. / GAME FREAK inc., so they are not redistributed here even for free.
 
-To make your own SD card:
-1. Download pixel sprites from the PokeAPI sprites repository on GitHub (`sprites/pokemon/{id}.png`, 96x96).
-2. Resize to 48x48, convert to RGB565 little-endian `.bin`, using magenta `0xF81F` for transparent pixels. Each file is 4,608 bytes.
-3. Put them on the SD card as `/poke/0001.bin` ... `/poke/1025.bin`, forms as `/poke/NNNNfK.bin` (K = form index, see `src/forms.h`).
-4. The collection save `/poke/collection.bin` is created automatically.
+To make your own SD card, run the included script (needs Python 3):
+```
+pip install Pillow
+python tools/make_sd_card.py
+```
+It downloads the pixel sprites from PokeAPI, converts them to 48x48 RGB565 `.bin` files in `sd/poke/`, then you copy the whole `poke` folder to the root of a FAT32 SD card. The collection save `/poke/collection.bin` is created automatically on first use.
 
 This is an unofficial fan project, not affiliated with Nintendo, Creatures Inc., GAME FREAK inc., or The Pokemon Company.
